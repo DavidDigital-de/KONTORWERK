@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # KONTORWERK – Server einrichten (PocketBase + HTTPS über Caddy)
 # Für Ubuntu 22.04/24.04, z. B. Oracle Cloud „Always Free“. Aufruf auf dem Server:
-#   curl -fsSLO https://raw.githubusercontent.com/Benlukan/KONTORWERK/main/server/install.sh
+#   curl -fsSLO https://raw.githubusercontent.com/DavidDigital-de/KONTORWERK/main/server/install.sh
 #   sudo bash install.sh
 # Optional vorher setzen: DOMAIN=kontorwerk.meine-domain.de (sonst <IP>.sslip.io), REF=main
 set -euo pipefail
 
 PB_VERSION="${PB_VERSION:-0.36.6}"
 REF="${REF:-main}"
-REPO_RAW="https://raw.githubusercontent.com/Benlukan/KONTORWERK/${REF}/server"
+REPO_RAW="https://raw.githubusercontent.com/DavidDigital-de/KONTORWERK/${REF}/server"
 DIR=/opt/pocketbase
 
 [ "$(id -u)" -eq 0 ] || { echo "Bitte mit sudo starten: sudo bash install.sh"; exit 1; }
@@ -90,7 +90,7 @@ if ! command -v caddy >/dev/null; then
 fi
 echo "== Web-App für den PC =="
 mkdir -p /var/www/kontorwerk
-if curl -fsSL -o /tmp/kw-web.zip "https://github.com/Benlukan/KONTORWERK/releases/latest/download/KONTORWERK-web.zip"; then
+if curl -fsSL -o /tmp/kw-web.zip "https://github.com/DavidDigital-de/KONTORWERK/releases/latest/download/KONTORWERK-web.zip"; then
   rm -rf /var/www/kontorwerk/* && unzip -oq /tmp/kw-web.zip -d /var/www/kontorwerk && rm /tmp/kw-web.zip
   echo "Web-App installiert."
 else

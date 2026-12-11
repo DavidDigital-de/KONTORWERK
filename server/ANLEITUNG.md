@@ -31,7 +31,7 @@ ssh -i ~/Downloads/ssh-key.key ubuntu@DEINE.IP.ADRESSE
 ```
 Auf dem Server:
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/Benlukan/KONTORWERK/main/server/install.sh
+curl -fsSLO https://raw.githubusercontent.com/DavidDigital-de/KONTORWERK/main/server/install.sh
 sudo bash install.sh
 ```
 Das Skript fragt nach **E-Mail und Passwort** (mind. 10 Zeichen) – damit meldest du dich später in der App an. Es richtet ein:
